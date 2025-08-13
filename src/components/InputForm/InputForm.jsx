@@ -9,18 +9,22 @@ import './InputForm.css'
 
 export default function InputForm({onSubmit}) {
     const [inputValue, setInputValue] = useState('');
+    //setting state to show a validation message of not URL format
     const [invalidURL, setInvalidURL] = useState(false)
 
+    //saving state on input change
     const handleChange = (event) => {
         setInputValue(event.target.value)
         if(event.target.value === '') {
+            //clearing url-error if input in cleared
             setInvalidURL(false)
         }
     }
-
+    //sending a link up to parent in a function, clearing input or displaying error message
     const handleSubmitLink = () => {
         const newURL = inputValue;
         if(URL.canParse(newURL)){
+            //sending link to parent via function
             onSubmit(newURL)
             setInputValue('');
         } else {
