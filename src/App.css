@@ -1,5 +1,5 @@
 .hero-section {
-  height: 43vh;
+  height: 30vh;
   width: 100vw;
   background-color: hsl(0, 18%, 96%);
   padding: 0;
@@ -24,14 +24,23 @@
 }
 
 .main-section {
-  height: 43vh;
+  height: 60vh;
   width: 100vw;
   background-color: hsl(260, 8%, 92%);
   padding: 0;
 }
 
+p{
+  overflow-wrap: break-word;
+}
+
+.scrollable-list{
+ height: 35vh;
+ overflow-y: auto;
+}
+
 .footer {
-  height: 14vh;
+  height: 10vh;
   width: 100vw;
   background-color: hsl(257, 27%, 26%);
   padding: 0;

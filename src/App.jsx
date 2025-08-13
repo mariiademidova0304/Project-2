@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
@@ -8,37 +8,91 @@ import Button from 'react-bootstrap/Button';
 import bgBoostDesktop from './images/bg-boost-desktop.svg';
 import illustrationWorking from './images/illustration-working.svg';
 import InputForm from './components/InputForm/InputForm';
-
+import LinksList from './components/LinksList/LinksList';
 
 function App() {
+  //setting links to empty array if there're no links in local storage
+  const [links, setLinks] = useState(JSON.parse(localStorage.getItem('links')) || []);
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  //api calls work, but since i've only got 4 left, not doing them anymore, here's a function that returns a link to google instead
 
   const handleSubmitFromInput = (url) => {
-    console.log(url)
+    //checking if a link already exists so as not to send another request
+    const existingLink = links.find(link => link.long === url)
+    if (existingLink) {
+      alert("Link has already been shortned and displayed in the list")
+    } else {
+      setLinks(prev =>
+        [...prev, {
+          long: url,
+          short: 'https://https://www.google.com'
+        }]
+      )
+    }
   }
 
-  return (
-    <>
-      <Container fluid className='hero-section' >
-        <Row className='hero-row'>
-          <Col className='hero-section-content' lg={6}>
-            <h1>More than just shorter links</h1>
-            <p>Build your brand's recognition and get detailed insights on how your links are performing.</p>
-            <Button>Get Started</Button>
-          </Col>
-          <Col className='hero-section-image' lg={6}>
-            <Image className='hero-image' src={illustrationWorking} />
-          </Col>
-        </Row>
-      </Container>
-      <Container fluid className='main-section'>
-        <InputForm onSubmit={handleSubmitFromInput} />
-      </Container>
-      <Container fluid className='footer' >
-        <Image className='footer-image' src={bgBoostDesktop} />
-      </Container>
+  //saving to local storage
+  useEffect(() => {
+    localStorage.setItem('links', JSON.stringify(links))
+  }, [links])
 
-    </>
-  )
+
+
+
+// const handleSubmitFromInput = async (url) => {
+//   setError(null);
+//   setLoading(true);
+//   try {
+//     const response = await fetch('https://api-ssl.bitly.com/v4/shorten' , {
+//       method: 'POST',
+//       headers: {
+//         'Content-Type': 'application/json',
+//         'Authorization': 'Bearer 8ad37bcb65171d3e22114fdaa92e556303df0fa7'
+//       },
+//       body: JSON.stringify({
+//                  "long_url": url
+//       })
+//     })
+
+//     if (!response.ok) {
+//       throw new Error(`Error: ${response.status}`)
+//     } else {
+//       const result = await response.json();
+//       console.log(result.link)
+//     }
+//   } catch (error) {
+//     setError(error.message);
+//   } finally {
+//     setLoading(false);
+//   }
+// }
+
+return (
+  <>
+    <Container fluid className='hero-section' >
+      <Row className='hero-row'>
+        <Col className='hero-section-content' lg={6}>
+          <h1>More than just shorter links</h1>
+          <p>Build your brand's recognition and get detailed insights on how your links are performing.</p>
+          <Button>Get Started</Button>
+        </Col>
+        <Col className='hero-section-image' lg={6}>
+          <Image className='hero-image' src={illustrationWorking} />
+        </Col>
+      </Row>
+    </Container>
+    <Container fluid className='main-section'>
+      <InputForm onSubmit={handleSubmitFromInput} />
+      <LinksList links={links} />
+    </Container>
+    <Container fluid className='footer' >
+      <Image className='footer-image' src={bgBoostDesktop} />
+    </Container>
+
+  </>
+)
 }
 
 export default App
