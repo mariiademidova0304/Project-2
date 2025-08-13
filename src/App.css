@@ -3,6 +3,24 @@
   width: 100vw;
   background-color: hsl(0, 18%, 96%);
   padding: 0;
+  overflow: hidden;
+}
+
+.hero-row{
+  height: 100%;
+  align-items: center;
+}
+
+
+.hero-section-image {
+  height: 100%;
+  position: relative;
+}
+
+.hero-image {
+  max-height: 100%;    
+  right: -5%;
+  position: absolute;
 }
 
 .main-section {
@@ -26,6 +44,7 @@
   width: 100%;
 }
 
+.input-form
 
 
 #root {

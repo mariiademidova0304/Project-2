@@ -1,0 +1,16 @@
+.input-form{
+    background-color: hsl(257, 27%, 26%);
+    padding: 2rem;
+    transform: translateY(-50%);
+    border-radius: 10px;
+}
+
+.input-form input {
+    width: 100%;
+    border-radius: 5px;
+    padding: 0.4rem;
+}
+
+.input-form button {
+    width: 100%;
+}
