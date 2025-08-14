@@ -16,7 +16,7 @@ function App() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  //api calls work, but since i've only got 4 left, not doing them anymore, here's a function that returns a link to google instead
+  //api calls work, but since i've only got 3 left, not doing them anymore, here's a function that returns a link to google instead
 
   const handleSubmitFromInput = (url) => {
     //checking if a link already exists so as not to send another request
@@ -27,7 +27,7 @@ function App() {
       setLinks(prev =>
         [...prev, {
           long: url,
-          short: 'https://https://www.google.com'
+          short: 'https://www.google.com'
         }]
       )
     }
@@ -38,61 +38,70 @@ function App() {
     localStorage.setItem('links', JSON.stringify(links))
   }, [links])
 
+/////////////////////////this is a working version of the api call//////////////////////
+  // const handleSubmitFromInput = async (url) => {
+  //   const existingLink = links.find(link => link.long === url)
+  //   if (existingLink) {
+  //     alert("Link has already been shortned and displayed in the list")
+  //   } else {
+  //     setError(null);
+  //     setLoading(true);
 
+  //     try {
+  //       const response = await fetch('https://api-ssl.bitly.com/v4/shorten', {
+  //         method: 'POST',
+  //         headers: {
+  //           'Content-Type': 'application/json',
+  //           'Authorization': 'Bearer 8ad37bcb65171d3e22114fdaa92e556303df0fa7'
+  //         },
+  //         body: JSON.stringify({
+  //           "long_url": url
+  //         })
+  //       })
 
+  //       if (!response.ok) {
+  //         throw new Error(`Error: ${response.status}`)
+  //       } else {
+  //         const result = await response.json();
+  //         setLinks(prev =>
+  //           [...prev, {
+  //             long: url,
+  //             short: result.link
+  //           }]
+  //         )
+  //       }
+  //     } catch (error) {
+  //       setError(error.message);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   }
+  // }
 
-// const handleSubmitFromInput = async (url) => {
-//   setError(null);
-//   setLoading(true);
-//   try {
-//     const response = await fetch('https://api-ssl.bitly.com/v4/shorten' , {
-//       method: 'POST',
-//       headers: {
-//         'Content-Type': 'application/json',
-//         'Authorization': 'Bearer 8ad37bcb65171d3e22114fdaa92e556303df0fa7'
-//       },
-//       body: JSON.stringify({
-//                  "long_url": url
-//       })
-//     })
+  return (
+    <>
+      <Container fluid className='hero-section' >
+        <Row className='hero-row'>
+          <Col className='hero-section-content' lg={6}>
+            <h1>More than just shorter links</h1>
+            <p>Build your brand's recognition and get detailed insights on how your links are performing.</p>
+            <Button>Get Started</Button>
+          </Col>
+          <Col className='hero-section-image' lg={6}>
+            <Image className='hero-image' src={illustrationWorking} />
+          </Col>
+        </Row>
+      </Container>
+      <Container fluid className='main-section'>
+        <InputForm onSubmit={handleSubmitFromInput} />
+        <LinksList links={links} />
+      </Container>
+      <Container fluid className='footer' >
+        <Image className='footer-image' src={bgBoostDesktop} />
+      </Container>
 
-//     if (!response.ok) {
-//       throw new Error(`Error: ${response.status}`)
-//     } else {
-//       const result = await response.json();
-//       console.log(result.link)
-//     }
-//   } catch (error) {
-//     setError(error.message);
-//   } finally {
-//     setLoading(false);
-//   }
-// }
-
-return (
-  <>
-    <Container fluid className='hero-section' >
-      <Row className='hero-row'>
-        <Col className='hero-section-content' lg={6}>
-          <h1>More than just shorter links</h1>
-          <p>Build your brand's recognition and get detailed insights on how your links are performing.</p>
-          <Button>Get Started</Button>
-        </Col>
-        <Col className='hero-section-image' lg={6}>
-          <Image className='hero-image' src={illustrationWorking} />
-        </Col>
-      </Row>
-    </Container>
-    <Container fluid className='main-section'>
-      <InputForm onSubmit={handleSubmitFromInput} />
-      <LinksList links={links} />
-    </Container>
-    <Container fluid className='footer' >
-      <Image className='footer-image' src={bgBoostDesktop} />
-    </Container>
-
-  </>
-)
+    </>
+  )
 }
 
 export default App
