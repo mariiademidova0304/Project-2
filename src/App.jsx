@@ -38,7 +38,7 @@ function App() {
     localStorage.setItem('links', JSON.stringify(links))
   }, [links])
 
-/////////////////////////this is a working version of the api call//////////////////////
+  /////////////////////////this is a working version of the api call//////////////////////
   // const handleSubmitFromInput = async (url) => {
   //   const existingLink = links.find(link => link.long === url)
   //   if (existingLink) {
@@ -81,16 +81,18 @@ function App() {
   return (
     <>
       <Container fluid className='hero-section' >
-        <Row className='hero-row'>
-          <Col className='hero-section-content' lg={6}>
-            <h1>More than just shorter links</h1>
-            <p>Build your brand's recognition and get detailed insights on how your links are performing.</p>
-            <Button>Get Started</Button>
-          </Col>
-          <Col className='hero-section-image' lg={6}>
-            <Image className='hero-image' src={illustrationWorking} />
-          </Col>
-        </Row>
+        <Container className='hero-container'>
+          <Row className='hero-row'>
+            <Col className='hero-section-content' lg={4}>
+              <h1>More than just shorter links</h1>
+              <p>Build your brand's recognition and get detailed insights on how your links are performing.</p>
+              <Button>Get Started</Button>
+            </Col>
+            <Col className='hero-section-image' lg={{span: 3, offset:3}}>
+              <Image className='hero-image' src={illustrationWorking} />
+            </Col>
+          </Row>
+        </Container>
       </Container>
       <Container fluid className='main-section'>
         <InputForm onSubmit={handleSubmitFromInput} />
